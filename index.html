@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC CHAPTER VAULT — Study Deck</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            surface: '#090b10',
+            card: '#0e1117',
+            cardBorder: '#1c212c',
+            heroStart: '#0b1e38',
+            heroEnd: '#091526',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #05070a;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Active card highlight ring */
+    .subject-card-active {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+      transform: translateY(-2px);
+    }
+
+    /* Smooth transitions */
+    .transition-smooth {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-7">
+
+    <!-- 1. TOP HERO BANNER CARD -->
+    <header class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d2340] via-[#0a1b33] to-[#081324] border border-[#1a3356]/70 p-6 sm:p-8 shadow-2xl">
+      <!-- Subtle decorative glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-3">
+          <!-- Green Pill Badge -->
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#0a3829] text-[#22c55e] border border-[#14533c]">
+            Study Deck
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+           SSC CHAPTER VAULT
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300/90 max-w-xl">
+           Success is the sum of small efforts, repeated day in and day out.
+          </p>
+        </div>
+
+        <!-- Top-right Graduation Cap Icon & Tools -->
+        <div class="flex flex-col items-end gap-3">
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200" title="Class 9–10 SSC Portal">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <button
+            onclick="openBackupModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-slate-200 border border-white/10 transition-smooth"
+            title="Backup, Restore, or Share Your Links"
+          >
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Backup / Share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Divider -->
+      <div class="my-6 border-t border-slate-600/30"></div>
+
+      <!-- Two Clean Stat Columns -->
+      <div class="my-6 border-t border-slate-600/30"></div>
+
+      <!-- Two Clean Stat Columns -->
+      <div class="grid grid-cols-2 gap-6 sm:gap-12">
+        <div>
+          <div class="text-2xl sm:text-3xl font-bold text-white" id="hero-subject-count">5</div>
+          <div class="text-xs sm:text-sm text-slate-300/80 mt-0.5">Subjects &amp; resources</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-bold text-white" id="hero-progress-pct">0%</div>
+          <div class="text-xs sm:text-sm text-slate-300/80 mt-0.5">Overall progress</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SUBJECT LIBRARY SECTION -->
+    <section aria-labelledby="subject-library-heading" class="space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h2 id="subject-library-heading" class="text-base sm:text-lg font-bold text-white tracking-tight">
+          Subject library
+        </h2>
+        <span class="text-xs font-medium text-slate-400">
+          5 SSC Science Subjects
+        </span>
+      </div>
+
+      <!-- Responsive Grid for the 5 Core Subjects -->
+      <div id="subject-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 3. ACTIVE SUBJECT CHAPTER LIBRARY CARD -->
+    <section aria-labelledby="chapter-library-heading" class="rounded-2xl bg-[#0b0d12] border border-[#1a1f29] p-5 sm:p-6 shadow-xl">
+      <!-- Card Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
+        <div>
+          <h2 id="chapter-library-heading" class="text-base sm:text-lg font-bold text-white">
+            <span id="active-subject-title">Mathematics</span> – Chapter library
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5" id="active-subject-meta">
+            Click a status pill to update progress • Click Watch to open YouTube
+          </p>
+        </div>
+
+        <button
+          onclick="openAddChapterModal()"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#151a24] hover:bg-[#1e2533] text-slate-200 border border-[#262e3d] transition-smooth"
+        >
+          <i data-lucide="plus" class="w-3.5 h-3.5 text-blue-400"></i>
+          <span>Add Chapter</span>
+        </button>
+      </div>
+
+      <!-- Responsive Table Container -->
+      <div class="overflow-x-auto -mx-5 sm:mx-0">
+        <div class="inline-block min-w-full align-middle px-5 sm:px-0">
+          <table class="min-w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#1a1f29] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <th scope="col" class="py-3 pr-3 w-12">No.</th>
+                <th scope="col" class="py-3 px-2">Chapter</th>
+                <th scope="col" class="py-3 px-2 w-28 sm:w-32">Lecture</th>
+                <th scope="col" class="py-3 px-2 w-32 sm:w-36">Status</th>
+                <th scope="col" class="py-3 pl-2 w-10 text-right">
+                  <span class="sr-only">Edit Link</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="chapter-table-body" class="divide-y divide-[#151922] text-sm">
+              <!-- Rendered dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtle Footer Note inside Chapter Card -->
+      <p class="mt-4 pt-3 border-t border-[#151922] text-xs text-slate-400">
+        NCTB Class 9–10 SSC Syllabus — click the pencil icon on any row to paste your own YouTube lecture link.
+      </p>
+    </section>
+
+    <!-- 4. OVERALL PROGRESS FOOTER CARD -->
+    <section aria-label="Overall progress" class="rounded-2xl bg-[#0b0d12] border border-[#1a1f29] p-5 sm:p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base sm:text-lg font-bold text-white">Overall progress</h2>
+        <span id="overall-percentage" class="text-lg sm:text-xl font-bold text-[#22c55e]">0%</span>
+      </div>
+
+      <!-- Smooth Rounded Progress Bar Track -->
+      <div class="w-full h-2.5 bg-[#1a1f29] rounded-full overflow-hidden">
+        <div
+          id="overall-progress-bar"
+          class="h-full bg-[#16a34a] rounded-full transition-all duration-500 ease-out"
+          style="width: 0%"
+        ></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mt-3">
+        <p class="text-xs sm:text-sm text-slate-400">
+          Track completed chapters throughout the year.
+        </p>
+        <p id="overall-count-text" class="text-xs text-slate-500">
+          0 of 0 chapters completed
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL 1: EDIT / ADD CHAPTER LINK -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#0f131a] border border-[#232a38] p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-bold text-white">Edit Chapter Link</h3>
+        <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="chapter-form" onsubmit="saveChapterForm(event)" class="space-y-4">
+        <input type="hidden" id="edit-chapter-index" />
+
+        <div>
+          <label for="edit-chapter-title" class="block text-xs font-medium text-slate-300 mb-1.5">
+            Chapter Name (English or বাংলা)
+          </label>
+          <input
+            type="text"
+            id="edit-chapter-title"
+            required
+            placeholder="e.g., Chapter 02: Motion (গতি)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090b10] border border-[#232a38] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="edit-chapter-url" class="block text-xs font-medium text-slate-300 mb-1.5">
+            YouTube Video or Playlist Link
+          </label>
+          <input
+            type="url"
+            id="edit-chapter-url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090b10] border border-[#232a38] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+          />
+          <p class="text-[11px] text-slate-400 mt-1.5">
+            Leave empty to automatically search YouTube for this SSC chapter when clicked.
+          </p>
+        </div>
+
+        <div>
+          <label for="edit-chapter-status" class="block text-xs font-medium text-slate-300 mb-1.5">
+            Study Status
+          </label>
+          <select
+            id="edit-chapter-status"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090b10] border border-[#232a38] text-sm text-white focus:outline-none focus:border-blue-500"
+          >
+            <option value="not_started">Not started</option>
+            <option value="learning">Learning</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button
+            type="button"
+            id="delete-chapter-btn"
+            onclick="deleteCurrentChapter()"
+            class="px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-smooth"
+          >
+            Delete
+          </button>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="closeEditModal()"
+              class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5 transition-smooth"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-smooth"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BACKUP / IMPORT / SHARE DATA -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-[#0f131a] border border-[#232a38] p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Backup &amp; Share Study Data</h3>
+        <button onclick="closeBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        All your custom YouTube links and chapter progress are saved automatically in this browser. To transfer your links to your sibling's phone or PC, copy the backup code below and paste it on their device.
+      </p>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-300">Setup &amp; Progress Code (JSON)</span>
+          <button
+            onclick="copyBackupCode()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 border border-blue-500/30 transition-smooth"
+          >
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span id="copy-btn-text">Copy Code</span>
+          </button>
+        </div>
+        <textarea
+          id="backup-textarea"
+          rows="5"
+          class="w-full p-3 rounded-xl bg-[#090b10] border border-[#232a38] text-xs font-mono text-slate-300 focus:outline-none focus:border-blue-500"
+          placeholder="Paste backup JSON code here to restore..."
+        ></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button
+          type="button"
+          onclick="resetAllDefaultData()"
+          class="px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-smooth"
+        >
+          Reset to Default Syllabus
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="importBackupCode()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-smooth"
+          >
+            Restore from Code
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-[#161b26] border border-[#2a3344] text-xs font-medium text-white shadow-xl flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-message">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    // Storage key for persisting links and completion status
+    const STORAGE_KEY = 'ssc_learning_hub_5_subjects_v1';
+
+    // Default NCTB Class 9-10 SSC Science Subject & Chapter Data (5 Core Subjects Only)
+    const DEFAULT_SUBJECTS = [
+      {
+        id: 'math',
+        name: 'Mathematics',
+        subtitle: 'Chapters & lectures',
+        icon: 'calculator',
+        cardBg: 'bg-[#e8f0fe]',
+        iconColor: 'text-[#2563eb]',
+        titleColor: 'text-[#0f172a]',
+        subColor: 'text-[#3b669c]',
+        chapters: [
+          { title: 'Real Numbers (বাস্তব সংখ্যা)', url: 'https://youtu.be/92AoXvTET6w?si=D77m2rp0kfGGooMv', status: 'not_started' },
+          { title: 'Sets & Functions (সেট ও ফাংশন)', url: 'https://youtu.be/p3rlI9wYGuI?si=_nfJhoF_tnIMqMzN', status: 'not_started' },
+          { title: 'Algebraic Expressions (বীজগাণিতিক রাশি)', url: 'https://youtu.be/hRFKZSVUeKc?si=T2q9PmzeJKMoDV5T', status: 'not_started' },
+          { title: 'Exponents & Logarithms (সূচক ও লগারিদম)', url: 'https://youtu.be/SOcMESM_5Oo?si=D0QwViZhQBRm4mtr', status: 'not_started' },
+          { title: 'Equations in One Variable (এক চলকবিশিষ্ট সমীকরণ)', url: 'https://youtu.be/Hz3RlXkdgEg?si=k0FQ9XU4nfCTO_tK', status: 'not_started' },
+          { title: 'Lines, Angles & Triangles (রেখা, কোণ ও ত্রিভুজ)', url: 'https://youtu.be/Gj0C8vUBmSY?si=ahk6-aHRgiL5WcHD', status: 'not_started' },
+          { title: 'Practical Geometry (ব্যবহারিক জ্যামিতি)', url: 'https://youtu.be/i9SYp_WDitU?si=x2GMMVv-SkyG37lC', status: 'not_started' },
+          { title: 'Circle (বৃত্ত)', url: 'https://youtu.be/gmOaOIMcvUo?si=O-G-WFeAsL57Izd0', status: 'not_started' },
+          { title: 'Trigonometric Ratio (ত্রিকোণমিতিক অনুপাত)', url: 'https://youtu.be/bF_UbL4HU2M?si=Da7pB3_ybipGEvea', status: 'not_started' },
+          { title: 'Distance & Elevation (দূরত্ব ও উচ্চতা)', url: 'https://youtu.be/bchlwIwsrY4?si=OvbLvc1aMaAoBXAv', status: 'not_started' },
+          { title: 'Algebraic Ratio & Proportion (বীজগাণিতিক অনুপাত ও সমানুপাত)', url: 'https://youtu.be/M7D6xQv3Wsg?si=gRrOWo7fQ3ne9Che', status: 'not_started' },
+          { title: 'Simple Simultaneous Equations in Two Variables (দুই চলকবিশিষ্ট সরল সহসমীকরণ)', url: 'https://youtu.be/p9aKNFd4GlE?si=Y7k0OB8anlVHyRBP', status: 'not_started' },
+          { title: 'Finite Series (সসীম ধারা)', url: 'https://youtu.be/sBvAE8XLKDY?si=E-JHjBCujF7CjTaj', status: 'not_started' },
+          { title: 'Ratio, Similarity and Symmetry (অনুপাত, সদৃশতা ও প্রতিসমতা)', url: 'https://youtu.be/j_LEZp6pSGU?si=il6lNwNRguAzDJye', status: 'not_started' },
+          { title: 'Area Related Theorems and Constructions (ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য)', url: 'https://youtu.be/e8EN7OO8tNU?si=1ce5pkwZq8qX7Wne', status: 'not_started' },
+          { title: 'Mensuration (পরিমিতি)', url: 'https://youtu.be/NkgLHKRmaYM?si=WRvqRBjv-gQJdcXI', status: 'not_started' },
+          { title: 'Statistics (পরিসংখ্যান)', url: 'https://youtu.be/SfPmd0Melz8?si=RZLRV7V97lO70X1_', status: 'not_started' }
+        ]
+      },
+      {
+        id: 'physics',
+        name: 'Physics',
+        subtitle: 'Chapters & lectures',
+        icon: 'atom',
+        cardBg: 'bg-[#e8f5ee]',
+        iconColor: 'text-[#15803d]',
+        titleColor: 'text-[#0f172a]',
+        subColor: 'text-[#2e6b4e]',
+        chapters: [
+          { title: 'Physical Quantities & Measurement (ভৌত রাশি ও পরিমাপ)', url: 'https://youtu.be/EGtz2tRvVSY?si=zAPQtj26zf30OlKO', status: 'not_started' },
+          { title: 'Motion (গতি)', url: 'https://youtu.be/qeW4UVZaBaM?si=kZbx_ZyHq1YxcR5o', status: 'not_started' },
+          { title: 'Force (বল)', url: 'https://youtu.be/3JfXUWjC4Rw?si=ns7PrKX8TeppLSn2', status: 'not_started' },
+          { title: 'Work, Power & Energy (কাজ, ক্ষমতা ও শক্তি)', url: 'https://youtu.be/wSNufJo9BTM?si=X9rfK1qD8jfyLeqr', status: 'not_started' },
+          { title: 'State of Matter & Pressure (পদার্থের অবস্থা ও চাপ)', url: 'https://youtu.be/9oTdMv2c5DU?si=W7BqdFDQFLUWAkt-', status: 'not_started' },
+          { title: 'Effect of Heat on Matter (বস্তুর উপর তাপের প্রভাব)', url: 'https://youtu.be/RGwTSDfU8q4?si=qPaHI5fqckTr-pVO', status: 'not_started' },
+          { title: 'Waves & Sound (তরঙ্গ ও শব্দ)', url: 'https://youtu.be/dcSJcurMHCw?si=yVIR43fyeplIFcTMs', status: 'not_started' },
+          { title: 'Reflection of Light (আলোর প্রতিফলন)', url: 'https://youtu.be/79GXjwnGMxk?si=skikeXsQtwzEGrc4', status: 'not_started' },
+          { title: 'Refraction of Light (আলোর প্রতিসরণ)', url: 'https://youtu.be/AZwdTENYF6s?si=ZEShUjc_pykAgail', status: 'not_started' },
+          { title: 'Static Electricity (স্থির তড়িৎ)', url: 'https://youtu.be/ijtl_OfqfTA?si=uAZ9mF90bZEJ-bbP', status: 'not_started' },
+          { title: 'Current Electricity (চল তড়িৎ)', url: 'https://youtu.be/yTzQ5lZ9JOM?si=fiqz1IYpUwyJjquE', status: 'not_started' },
+          { title: 'Magnetic Effect of Current (তড়িতের চৌম্বক ক্রিয়া)', url: 'https://youtu.be/aNKOLyvoA8o?si=Ju_iGgjZHX6RZx3B', status: 'not_started' },
+          { title: 'Modern Physics & Electronics (আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স)', url: 'https://youtu.be/aNzxFObO7oc?si=qJKFTWrdJg-N1-GU', status: 'not_started' }
+        ]
+      },
+      {
+        id: 'chemistry',
+        name: 'Chemistry',
+        subtitle: 'Chapters & lectures',
+        icon: 'flask-conical',
+        cardBg: 'bg-[#f4ebfa]',
+        iconColor: 'text-[#7e22ce]',
+        titleColor: 'text-[#0f172a]',
+        subColor: 'text-[#6b3a8c]',
+        chapters: [
+          { title: 'Concept of Chemistry (রসায়নের ধারণা)', url: 'https://youtu.be/RPaZ1Y7yZ1U?si=zjl2AeR3PyFObQoE', status: 'not_started' },
+          { title: 'States of Matter (পদার্থের অবস্থা)', url: 'https://youtu.be/ioRTy3rqtP8?si=xCeTlFNDl965BBcD', status: 'not_started' },
+          { title: 'Structure of Matter (পদার্থের গঠন)', url: 'https://youtu.be/gefj3LCnnZA?si=GUvy7BTWbcVTPMfN', status: 'not_started' },
+          { title: 'Periodic Table (পর্যায় সারণি)', url: 'https://youtu.be/_Gwfvff6cWE?si=IYdszecAmHnvHmec', status: 'not_started' },
+          { title: 'Chemical Bond (রাসায়নিক বন্ধন)', url: 'https://youtu.be/JJqVnFC_dWw?si=7LA6Egw8m9DaaQ99', status: 'not_started' },
+          { title: 'Concept of Mole & Chemical Counting (মোলের ধারণা ও রাসায়নিক গণনা)', url: 'https://youtu.be/YyGIab2DudM?si=T8Ei6rlCpuDKHgie', status: 'not_started' },
+          { title: 'Chemical Reactions (রাসায়নিক বিক্রিয়া)', url: 'https://youtu.be/2DiTS-emioo?si=h53LDrdoyZKSoLvF', status: 'not_started' },
+          { title: 'Chemistry & Energy (রসায়ন ও শক্তি)', url: 'https://youtu.be/mQ8qA9ptSjs?si=NwG0wngzdy-RCJ73', status: 'not_started' },
+          { title: 'Acid-Base Balance (এসিড-ক্ষার সমতা)', url: 'https://youtu.be/JtKg_7asNGQ?si=3NUgCR33-_Onjj4J', status: 'not_started' },
+          { title: 'Mineral Resources: Metal-Nonmetal (খনিজ সম্পদ: ধাতু-অধাতু)', url: 'https://youtu.be/fCZzBJrrJ2c?si=Eolpv0X1a5zjn5HB', status: 'not_started' },
+          { title: 'Mineral Resources: Fossils (খনিজ সম্পদ: জীবাশ্ম)', url: 'https://youtu.be/1HjqrmE7lfs?si=hhhmQFkml4UWgJy2', status: 'not_started' },
+          { title: 'Chemistry in Our Lives (আমাদের জীবনে রসায়ন)', url: 'https://youtu.be/9Iq8iayonlo?si=jTD5cHOhQathaGEJ', status: 'not_started' }
+        ]
+      },
+      {
+        id: 'biology',
+        name: 'Biology',
+        subtitle: 'Chapters & lectures',
+        icon: 'leaf',
+        cardBg: 'bg-[#fbeee4]',
+        iconColor: 'text-[#c2410c]',
+        titleColor: 'text-[#0f172a]',
+        subColor: 'text-[#8c4a27]',
+        chapters: [
+          { title: 'Lessons on Life (জীবন পাঠ)', url: 'https://youtu.be/XZ7-NoUKOT0?si=-t4gS0f0wAFuLOo9', status: 'not_started' },
+          { title: 'Cells & Tissues of Organism (জীবকোষ ও টিস্যু)', url: 'https://youtu.be/Cfm7ytqhhk4?si=eZklOALoTELE2Lcy', status: 'not_started' },
+          { title: 'Cell Division (কোষ বিভাজন)', url: 'https://youtu.be/KUOGochJ5_A?si=8kqFqW4gVlbt8cgW', status: 'not_started' },
+          { title: 'Bioenergetics (জীবনীশক্তি)', url: 'https://youtu.be/Cj2yp8mCuDk?si=uquUpvLHk_txcHY_', status: 'not_started' },
+          { title: 'Food, Nutrition & Digestion (খাদ্য, পুষ্টি এবং পরিপাক)', url: 'https://youtu.be/H42pxKhjSFk?si=g5pzxWtCfEl-VQGV', status: 'not_started' },
+          { title: 'Transport in Organisms (জীবে পরিবহন)', url: 'https://youtu.be/BCd0-8NeWNI?si=lu7mSthLfgE1j72F', status: 'not_started' },
+          { title: 'Exchange of Gases (গ্যাসীয় বিনিময়)', url: 'https://youtu.be/G6G7hi5sB2c?si=Wgjpx_jC_WYM4nH1', status: 'not_started' },
+          { title: 'Excretory System (রেচন প্রক্রিয়া)', url: 'https://youtu.be/Z5b-8vJ3gOE?si=Z-4Pe4zSYhAryifP', status: 'not_started' },
+          { title: 'Firmness & Locomotion (দৃঢ়তা প্রদান ও চলন)', url: 'https://youtu.be/_Qi80DJuUA4?si=87Vobi-dGSEel4Tp', status: 'not_started' },
+          { title: 'Coordination (সমন্বয়)', url: 'https://youtu.be/j5ufW7k3teU?si=hmAf2w13-MWzu2jA', status: 'not_started' },
+          { title: 'Reproduction in Organism (জীবের প্রজনন)', url: 'https://youtu.be/uOR9cjjuSz8?si=o5mn1ZBVZ5l9ZpC_', status: 'not_started' },
+          { title: 'Heredity in Organisms & Evolution (জীবের বংশগতি ও বিবর্তন)', url: 'https://youtu.be/qfd1_P_h-NU?si=DEBdifn8VhK6PXSL', status: 'not_started' },
+          { title: 'Environment of Life (জীবের পরিবেশ)', url: 'https://youtu.be/7fqxe09MD_A?si=3j5kY2MGfx0TammP', status: 'not_started' },
+          { title: 'Biotechnology (জীবপ্রযুক্তি)', url: 'https://youtu.be/0UJe2X-iMPo?si=IfZZ-PJFYYU0Pbbs', status: 'not_started' }
+        ]
+      },
+      {
+        id: 'higher_math',
+        name: 'Higher Mathematics',
+        subtitle: 'Chapters & lectures',
+        icon: 'sigma',
+        cardBg: 'bg-[#e6f4f8]',
+        iconColor: 'text-[#0369a1]',
+        titleColor: 'text-[#0f172a]',
+        subColor: 'text-[#2c5d78]',
+        chapters: [
+          { title: 'Set & Function (সেট ও ফাংশন)', url: 'https://youtu.be/NKVk_xBJSus?si=NRSRv8vROGfcQaex', status: 'not_started' },
+          { title: 'Algebraic Expression (বীজগাণিতিক রাশি)', url: 'https://youtu.be/ERVCTT0vYb4?si=3Es-xoBpJGcxDAry', status: 'not_started' },
+          { title: 'Geometry (জ্যামিতি)', url: 'https://youtu.be/VocPx7Xnaes?si=VeYokvaQjOv6-Tnu', status: 'not_started' },
+          { title: 'Geometric Constructions (জ্যামিতিক অঙ্কন)', url: 'https://youtu.be/tIuTXBpIV1E?si=KQpoM3ZO-wYRjfah', status: 'not_started' },
+          { title: 'Equation (সমীকরণ)', url: 'https://youtu.be/8cu7D9sR7-Y?si=8MMhgxAn793IjM7g', status: 'not_started' },
+          { title: 'Inequality (অসমতা)', url: 'https://youtu.be/L1HcwA5KAf4?si=85pdEMVhnyJdMquU', status: 'not_started' },
+          { title: 'Infinite Series (অসীম ধারা)', url: 'https://youtu.be/pOim5St-u54?si=CTEIugILzQfpOQ70', status: 'not_started' },
+          { title: 'Trigonometry (ত্রিকোণমিতি)', url: 'https://youtu.be/dme6hVofi_w?si=J0j3mYR_eyUJfqRW', status: 'not_started' },
+          { title: 'Exponential & Logarithmic Function (সূচকীয় ও লগারিদমীয় ফাংশন)', url: 'https://youtu.be/JICgh1dm1Xo?si=F43pMa8tGdXelcal', status: 'not_started' },
+          { title: 'Binomial Expansion (দ্বিপদী বিস্তৃতি)', url: 'https://youtu.be/30RKJelvEKs?si=pPFJ7_R3rOKh00sT', status: 'not_started' },
+          { title: 'Coordinate Geometry (স্থানাঙ্ক জ্যামিতি)', url: 'https://youtu.be/xmxfGhzHaIA?si=wKPh6eArXAzT_tgm', status: 'not_started' },
+          { title: 'Planar Vector (সমতলীয় ভেক্টর)', url: 'https://youtu.be/9J9F39Xx3vk?si=VJn35oXq5rZTyeFe', status: 'not_started' },
+          { title: 'Solid Geometry (ঘন জ্যামিতি)', url: 'https://youtu.be/l_qTe1pbU9E?si=zJ5ygvyWWlYkKRRF', status: 'not_started' },
+          { title: 'Probability (সম্ভাবনা)', url: 'https://youtu.be/cbK5pjili3Q?si=dvRuthJG-yyiviE8', status: 'not_started' }
+        ]
+      }
+    ];
+
+    // App State
+    let subjects = [];
+    let activeSubjectId = 'math';
+
+    // Load data from localStorage or fall back to defaults
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            subjects = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load state:', err);
+      }
+      subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    // Show subtle toast notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Select active subject
+    function selectSubject(id) {
+      activeSubjectId = id;
+      renderSubjectGrid();
+      renderChapterTable();
+    }
+
+    // Render all 5 Subject Library Cards
+    function renderSubjectGrid() {
+      const grid = document.getElementById('subject-grid');
+
+      grid.innerHTML = subjects.map((sub) => {
+        const isActive = sub.id === activeSubjectId;
+        const doneCount = sub.chapters.filter((c) => c.status === 'completed').length;
+        const totalCount = sub.chapters.length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectSubject('${sub.id}')"
+            class="text-left rounded-2xl ${sub.cardBg} p-4 sm:p-5 transition-smooth hover:brightness-95 focus:outline-none ${isActive ? 'subject-card-active' : ''}"
+          >
+            <div class="flex items-start justify-between">
+              <div class="${sub.iconColor}">
+                <i data-lucide="${sub.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black/5 ${sub.subColor}">
+                ${doneCount}/${totalCount}
+              </span>
+            </div>
+            <div class="mt-3 font-bold text-base sm:text-lg ${sub.titleColor} tracking-tight">
+              ${escapeHtml(sub.name)}
+            </div>
+            <div class="text-xs sm:text-sm font-medium ${sub.subColor} mt-0.5">
+              ${escapeHtml(sub.subtitle)}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('hero-subject-count').textContent = `${subjects.length}`;
+      lucide.createIcons();
+    }
+
+    // Cycle chapter status: not_started -> learning -> completed -> not_started
+    function cycleChapterStatus(index) {
+      const subject = subjects.find((s) => s.id === activeSubjectId);
+      if (!subject || !subject.chapters[index]) return;
+
+      const order = ['not_started', 'learning', 'completed'];
+      const current = subject.chapters[index].status;
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      subject.chapters[index].status = next;
+
+      saveState();
+      renderSubjectGrid();
+      renderChapterTable();
+      renderOverallProgress();
+    }
+
+    // Get YouTube URL (custom link or smart SSC YouTube search fallback)
+    function getChapterYoutubeUrl(subjectName, chapterTitle, customUrl) {
+      if (customUrl && customUrl.trim().length > 0) {
+        return customUrl.trim();
+      }
+      const query = encodeURIComponent(`SSC ${subjectName} ${chapterTitle} full chapter class`);
+      return `https://www.youtube.com/results?search_query=${query}`;
+    }
+
+    // Status pill styling matching reference screenshot
+    function getStatusBadgeHtml(status, index) {
+      if (status === 'completed') {
+        return `
+          <button
+            type="button"
+            onclick="cycleChapterStatus(${index})"
+            title="Click to change status"
+            class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold bg-[#063723] text-[#22c55e] border border-[#0f5739] hover:brightness-110 transition-smooth cursor-pointer"
+          >
+            Completed
+          </button>
+        `;
+      }
+      if (status === 'learning') {
+        return `
+          <button
+            type="button"
+            onclick="cycleChapterStatus(${index})"
+            title="Click to change status"
+            class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold bg-[#3b1d08] text-[#f97316] border border-[#61300e] hover:brightness-110 transition-smooth cursor-pointer"
+          >
+            Learning
+          </button>
+        `;
+      }
+      return `
+        <button
+          type="button"
+          onclick="cycleChapterStatus(${index})"
+          title="Click to change status"
+          class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold bg-[#1d2026] text-slate-300 border border-[#2b303a] hover:bg-[#262a33] transition-smooth cursor-pointer"
+        >
+          Not started
+        </button>
+      `;
+    }
+
+    // Render Active Subject Chapter Table
+    function renderChapterTable() {
+      const subject = subjects.find((s) => s.id === activeSubjectId) || subjects[0];
+      document.getElementById('active-subject-title').textContent = subject.name;
+
+      const completedCount = subject.chapters.filter((c) => c.status === 'completed').length;
+      document.getElementById('active-subject-meta').textContent =
+        `${completedCount} of ${subject.chapters.length} chapters completed • Click status pill to update`;
+
+      const tbody = document.getElementById('chapter-table-body');
+
+      if (subject.chapters.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-sm text-slate-400">
+              No chapters yet. Click <strong>Add Chapter</strong> above to create one.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = subject.chapters.map((ch, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const ytUrl = getChapterYoutubeUrl(subject.name, ch.title, ch.url);
+        const hasCustomLink = Boolean(ch.url && ch.url.trim());
+
+        return `
+          <tr class="group hover:bg-white/[0.02] transition-smooth">
+            <td class="py-3.5 pr-3 font-medium text-slate-300 tabular-nums">
+              ${num}
+            </td>
+            <td class="py-3.5 px-2 font-semibold text-white">
+              <a
+                href="${escapeHtml(ytUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-blue-400 transition-smooth"
+              >
+                ${escapeHtml(ch.title)}
+              </a>
+            </td>
+            <td class="py-3.5 px-2">
+              <a
+                href="${escapeHtml(ytUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#3b82f6] hover:text-blue-400 transition-smooth"
+                title="${hasCustomLink ? 'Open saved YouTube lecture' : 'Search lecture on YouTube'}"
+              >
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-[4px] bg-[#2563eb] text-white">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5 ml-0.5">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </span>
+                <span>Watch</span>
+              </a>
+            </td>
+            <td class="py-3.5 px-2">
+              ${getStatusBadgeHtml(ch.status, idx)}
+            </td>
+            <td class="py-3.5 pl-2 text-right">
+              <button
+                type="button"
+                onclick="openEditChapterModal(${idx})"
+                class="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition-smooth"
+                title="Paste custom YouTube URL or edit chapter"
+              >
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Calculate & Render Overall Progress Bar across all subjects
+    function renderOverallProgress() {
+      let totalChapters = 0;
+      let completedChapters = 0;
+
+      subjects.forEach((sub) => {
+        totalChapters += sub.chapters.length;
+        completedChapters += sub.chapters.filter((c) => c.status === 'completed').length;
+      });
+
+      const pct = totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0;
+
+      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
+      document.getElementById('overall-percentage').textContent = `${pct}%`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('overall-count-text').textContent =
+        `${completedChapters} of ${totalChapters} chapters completed`;
+    }
+
+    // Modal 1: Edit or Add Chapter
+    function openEditChapterModal(index) {
+      const subject = subjects.find((s) => s.id === activeSubjectId);
+      const chapter = subject.chapters[index];
+      if (!chapter) return;
+
+      document.getElementById('modal-title').textContent = 'Edit Chapter & YouTube Link';
+      document.getElementById('edit-chapter-index').value = index;
+      document.getElementById('edit-chapter-title').value = chapter.title;
+      document.getElementById('edit-chapter-url').value = chapter.url || '';
+      document.getElementById('edit-chapter-status').value = chapter.status;
+      document.getElementById('delete-chapter-btn').classList.remove('hidden');
+
+      const modal = document.getElementById('edit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAddChapterModal() {
+      document.getElementById('modal-title').textContent = 'Add New Chapter';
+      document.getElementById('edit-chapter-index').value = '-1';
+      document.getElementById('edit-chapter-title').value = '';
+      document.getElementById('edit-chapter-url').value = '';
+      document.getElementById('edit-chapter-status').value = 'not_started';
+      document.getElementById('delete-chapter-btn').classList.add('hidden');
+
+      const modal = document.getElementById('edit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('edit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveChapterForm(e) {
+      e.preventDefault();
+      const subject = subjects.find((s) => s.id === activeSubjectId);
+      const idx = parseInt(document.getElementById('edit-chapter-index').value, 10);
+      const title = document.getElementById('edit-chapter-title').value.trim();
+      const url = document.getElementById('edit-chapter-url').value.trim();
+      const status = document.getElementById('edit-chapter-status').value;
+
+      if (!title) return;
+
+      if (idx === -1) {
+        subject.chapters.push({ title, url, status });
+        showToast('New chapter added!');
+      } else if (subject.chapters[idx]) {
+        subject.chapters[idx] = { title, url, status };
+        showToast('Chapter link & status updated!');
+      }
+
+      saveState();
+      closeEditModal();
+      renderSubjectGrid();
+      renderChapterTable();
+      renderOverallProgress();
+    }
+
+    function deleteCurrentChapter() {
+      const subject = subjects.find((s) => s.id === activeSubjectId);
+      const idx = parseInt(document.getElementById('edit-chapter-index').value, 10);
+      if (idx >= 0 && subject.chapters[idx]) {
+        subject.chapters.splice(idx, 1);
+        saveState();
+        closeEditModal();
+        renderSubjectGrid();
+        renderChapterTable();
+        renderOverallProgress();
+        showToast('Chapter removed');
+      }
+    }
+
+    // Modal 2: Backup & Share JSON
+    function openBackupModal() {
+      document.getElementById('backup-textarea').value = JSON.stringify(subjects);
+      const modal = document.getElementById('backup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyBackupCode() {
+      const textarea = document.getElementById('backup-textarea');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-btn-text').textContent = 'Copied!';
+        showToast('Backup code copied to clipboard!');
+        setTimeout(() => {
+          document.getElementById('copy-btn-text').textContent = 'Copy Code';
+        }, 2000);
+      } catch (err) {
+        showToast('Select and copy the text manually');
+      }
+    }
+
+    function importBackupCode() {
+      const raw = document.getElementById('backup-textarea').value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('Invalid format');
+        }
+        subjects = parsed;
+        activeSubjectId = subjects[0].id;
+        saveState();
+        closeBackupModal();
+        renderSubjectGrid();
+        renderChapterTable();
+        renderOverallProgress();
+        showToast('Links & progress restored successfully!');
+      } catch (err) {
+        showToast('Invalid backup code. Please check and try again.');
+      }
+    }
+
+    function resetAllDefaultData() {
+      subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+      activeSubjectId = 'math';
+      saveState();
+      closeBackupModal();
+      renderSubjectGrid();
+      renderChapterTable();
+      renderOverallProgress();
+      showToast('Reset to default SSC syllabus');
+    }
+
+    // HTML Sanitizer helper
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize application on window load
+    window.onload = function () {
+      loadState();
+      renderSubjectGrid();
+      renderChapterTable();
+      renderOverallProgress();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
