@@ -1012,6 +1012,8 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
   apiKey: "AIzaSyD1VpIRhFwc5ukrE_xeIPk9Km_BAAl78R8",
@@ -1022,8 +1024,76 @@
   appId: "1:722655071201:web:6a77d8016bd211e1aa20a0"
 };
 
-  const auth = getAuth(initializeApp(firebaseConfig));
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
   const btn = document.getElementById('auth-btn');
+  const pageReady = new Promise((done) => window.addEventListener('load', done));
+
+  let user = null;
+  let loading = false;   // true while account data is being fetched
+  let canStamp = true;   // false if there is no trustworthy copy to edit
+
+  const keyFor = (uid) => `${STORAGE_KEY}_${uid}`;
+
+  function upload(uid, data, time) {
+    setDoc(doc(db, 'users', uid), { data, time })
+      .catch((err) => { console.error(err); showToast('Not synced to your account yet'); });
+  }
+
+  // Replace the page's save function: signed out = this browser, signed in = account too
+  window.saveState = function () {
+    if (loading) return;
+    const data = JSON.stringify(subjects);
+    try {
+      if (!user) { localStorage.setItem(STORAGE_KEY, data); return; }
+      const time = canStamp ? Date.now() : 0;
+      localStorage.setItem(keyFor(user.uid), data);
+      localStorage.setItem(keyFor(user.uid) + '_time', time);
+      if (canStamp) upload(user.uid, data, time);
+    } catch (err) { console.error(err); }
+  };
+
+  function redraw() {
+    renderSubjectGrid();
+    renderChapterTable();
+    renderOverallProgress();
+  }
+
+  async function loadAccount(u) {
+    const key = keyFor(u.uid);
+    const cached = localStorage.getItem(key);
+    const cachedTime = Number(localStorage.getItem(key + '_time') || 0);
+    canStamp = true;
+    try {
+      const snap = await getDoc(doc(db, 'users', u.uid));
+      if (user !== u) return;
+      const cloud = snap.exists() ? snap.data() : null;
+      if (cloud && !(cached && cachedTime > cloud.time)) {
+        subjects = JSON.parse(cloud.data);
+        localStorage.setItem(key, cloud.data);
+        localStorage.setItem(key + '_time', cloud.time);
+      } else {
+        // Newer offline changes, or a brand new account (takes over this browser's progress once)
+        const guest = localStorage.getItem(STORAGE_KEY);
+        const data = cached || guest || JSON.stringify(DEFAULT_SUBJECTS);
+        const time = cachedTime || Date.now();
+        subjects = JSON.parse(data);
+        localStorage.setItem(key, data);
+        localStorage.setItem(key + '_time', time);
+        if (!cached) localStorage.removeItem(STORAGE_KEY);
+        upload(u.uid, data, time);
+      }
+    } catch (err) {
+      console.error(err);
+      if (user !== u) return;
+      canStamp = Boolean(cached);
+      subjects = JSON.parse(cached || JSON.stringify(DEFAULT_SUBJECTS));
+      showToast('Could not load your account data');
+    }
+    loading = false;
+    redraw();
+  }
 
   btn.onclick = async () => {
     try {
@@ -1034,8 +1104,18 @@
     }
   };
 
-  onAuthStateChanged(auth, (user) => {
-    btn.textContent = user ? `Sign out (${user.displayName})` : 'Sign in';
+  onAuthStateChanged(auth, async (u) => {
+    await pageReady;
+    user = u;
+    btn.textContent = u ? `Sign out (${(u.displayName || 'me').split(' ')[0]})` : 'Sign in';
+    if (u) {
+      loading = true;
+      await loadAccount(u);
+    } else {
+      loading = false;
+      loadState();
+      redraw();
+    }
   });
 </script>
 </body>
