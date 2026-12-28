@@ -34,7 +34,7 @@
 
   <style>
     body {
-      background-color: #05070a;
+      background-color: var(--page);
       color: #f3f4f6;
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -46,10 +46,10 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #090b10;
+      background: var(--page);
     }
     ::-webkit-scrollbar-thumb {
-      background: #1f2937;
+      background: var(--line);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -58,7 +58,7 @@
 
     /* Active card highlight ring */
     .subject-card-active {
-      outline: 2px solid #38bdf8;
+      outline: 2px solid var(--accent-light);
       outline-offset: 2px;
       transform: translateY(-2px);
     }
@@ -67,7 +67,23 @@
     .transition-smooth {
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    /* ===== Colour themes ===== */
+    :root { --page:#05070a; --panel:#0b0d12; --raised:#151a24; --line:#1c212c; --accent:#2563eb; --accent-hover:#3b82f6; --accent-light:#60a5fa; --hero1:#0d2340; --hero2:#0a1b33; --hero3:#081324; }
+    html[data-theme="navy"] { --page:#040a18; --panel:#081226; --raised:#0f1d39; --line:#1c2f55; --accent:#2f4fb0; --accent-hover:#3d62cc; --accent-light:#8ea8f5; --hero1:#14306b; --hero2:#0e2350; --hero3:#091737; }
+    html[data-theme="wine"] { --page:#0d0407; --panel:#18090e; --raised:#27101a; --line:#431c2a; --accent:#9f1d45; --accent-hover:#bb2a56; --accent-light:#f58aa8; --hero1:#5c1029; --hero2:#430c1f; --hero3:#2c0815; }
+    html[data-theme="purple"] { --page:#090512; --panel:#120b21; --raised:#1d1233; --line:#322052; --accent:#6d28d9; --accent-hover:#7c3aed; --accent-light:#c4a5fd; --hero1:#371470; --hero2:#290f55; --hero3:#1b0a39; }
+    html[data-theme="orange"] { --page:#0e0703; --panel:#1a0e07; --raised:#29160b; --line:#472713; --accent:#c2410c; --accent-hover:#dd5314; --accent-light:#fdba74; --hero1:#6b2a0a; --hero2:#4d1e08; --hero3:#321305; }
+    html[data-theme="green"] { --page:#030b07; --panel:#07150e; --raised:#0d2318; --line:#173b29; --accent:#15803d; --accent-hover:#189447; --accent-light:#6ee7a0; --hero1:#0c4a2a; --hero2:#09371f; --hero3:#062414; }
+    html[data-theme="sky"] { --page:#04121b; --panel:#08202e; --raised:#0e3043; --line:#17506d; --accent:#0369a1; --accent-hover:#0284c7; --accent-light:#7dd3fc; --hero1:#0b5c85; --hero2:#084563; --hero3:#062f45; }
+    html[data-theme="blue"] { --page:#040819; --panel:#0a1130; --raised:#111b47; --line:#1e2e73; --accent:#1d4ed8; --accent-hover:#2563eb; --accent-light:#93c5fd; --hero1:#1e40af; --hero2:#172f82; --hero3:#0f1f57; }
+    html[data-theme="teal"] { --page:#030c0c; --panel:#071717; --raised:#0c2626; --line:#164040; --accent:#0f766e; --accent-hover:#11897f; --accent-light:#5eead4; --hero1:#0d4f4b; --hero2:#0a3b38; --hero3:#072826; }
   </style>
+
+  <script>
+    // Apply the saved theme before the page is drawn
+    try { document.documentElement.dataset.theme = localStorage.getItem('ssc_theme') || 'original'; } catch (e) {}
+  </script>
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500/30 selection:text-blue-200">
 
@@ -75,9 +91,9 @@
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-7">
 
     <!-- 1. TOP HERO BANNER CARD -->
-    <header class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d2340] via-[#0a1b33] to-[#081324] border border-[#1a3356]/70 p-6 sm:p-8 shadow-2xl">
+    <header class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--hero1)] via-[var(--hero2)] to-[var(--hero3)] border border-[var(--line)] p-6 sm:p-8 shadow-2xl">
       <!-- Subtle decorative glow -->
-      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[var(--accent)] opacity-20 blur-3xl"></div>
 
       <div class="flex items-start justify-between gap-4">
         <div class="space-y-3">
@@ -99,6 +115,15 @@
           <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200" title="Class 9–10 SSC Portal">
             <i data-lucide="graduation-cap" class="w-6 h-6"></i>
           </div>
+          <button
+            type="button"
+            onclick="toggleThemeModal(true)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-slate-200 border border-white/10 transition-smooth"
+            title="Change colour theme"
+          >
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Theme</span>
+          </button>
           <button
             onclick="openBackupModal()"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-slate-200 border border-white/10 transition-smooth"
@@ -147,7 +172,7 @@
     </section>
 
     <!-- 3. ACTIVE SUBJECT CHAPTER LIBRARY CARD -->
-    <section aria-labelledby="chapter-library-heading" class="rounded-2xl bg-[#0b0d12] border border-[#1a1f29] p-5 sm:p-6 shadow-xl">
+    <section aria-labelledby="chapter-library-heading" class="rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-5 sm:p-6 shadow-xl">
       <!-- Card Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
         <div>
@@ -161,9 +186,9 @@
 
         <button
           onclick="openAddChapterModal()"
-          class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#151a24] hover:bg-[#1e2533] text-slate-200 border border-[#262e3d] transition-smooth"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--raised)] hover:brightness-125 text-slate-200 border border-[var(--line)] transition-smooth"
         >
-          <i data-lucide="plus" class="w-3.5 h-3.5 text-blue-400"></i>
+          <i data-lucide="plus" class="w-3.5 h-3.5 text-[var(--accent-light)]"></i>
           <span>Add Chapter</span>
         </button>
       </div>
@@ -173,7 +198,7 @@
         <div class="inline-block min-w-full align-middle px-5 sm:px-0">
           <table class="min-w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-[#1a1f29] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <tr class="border-b border-[var(--line)] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <th scope="col" class="py-3 pr-3 w-12">No.</th>
                 <th scope="col" class="py-3 px-2">Chapter</th>
                 <th scope="col" class="py-3 px-2 w-28 sm:w-32">Lecture</th>
@@ -183,7 +208,7 @@
                 </th>
               </tr>
             </thead>
-            <tbody id="chapter-table-body" class="divide-y divide-[#151922] text-sm">
+            <tbody id="chapter-table-body" class="divide-y divide-[var(--line)] text-sm">
               <!-- Rendered dynamically by JS -->
             </tbody>
           </table>
@@ -191,23 +216,23 @@
       </div>
 
       <!-- Subtle Footer Note inside Chapter Card -->
-      <p class="mt-4 pt-3 border-t border-[#151922] text-xs text-slate-400">
+      <p class="mt-4 pt-3 border-t border-[var(--line)] text-xs text-slate-400">
         NCTB Class 9–10 SSC Syllabus — click the pencil icon on any row to paste your own YouTube lecture link.
       </p>
     </section>
 
     <!-- 4. OVERALL PROGRESS FOOTER CARD -->
-    <section aria-label="Overall progress" class="rounded-2xl bg-[#0b0d12] border border-[#1a1f29] p-5 sm:p-6 shadow-xl">
+    <section aria-label="Overall progress" class="rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-5 sm:p-6 shadow-xl">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-base sm:text-lg font-bold text-white">Overall progress</h2>
-        <span id="overall-percentage" class="text-lg sm:text-xl font-bold text-[#22c55e]">0%</span>
+        <span id="overall-percentage" class="text-lg sm:text-xl font-bold text-[var(--accent-light)]">0%</span>
       </div>
 
       <!-- Smooth Rounded Progress Bar Track -->
-      <div class="w-full h-2.5 bg-[#1a1f29] rounded-full overflow-hidden">
+      <div class="w-full h-2.5 bg-[var(--line)] rounded-full overflow-hidden">
         <div
           id="overall-progress-bar"
-          class="h-full bg-[#16a34a] rounded-full transition-all duration-500 ease-out"
+          class="h-full bg-[var(--accent-hover)] rounded-full transition-all duration-500 ease-out"
           style="width: 0%"
         ></div>
       </div>
@@ -226,7 +251,7 @@
 
   <!-- MODAL 1: EDIT / ADD CHAPTER LINK -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#0f131a] border border-[#232a38] p-6 shadow-2xl space-y-4">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="modal-title" class="text-base font-bold text-white">Edit Chapter Link</h3>
         <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
@@ -246,7 +271,7 @@
             id="edit-chapter-title"
             required
             placeholder="e.g., Chapter 02: Motion (গতি)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090b10] border border-[#232a38] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--page)] border border-[var(--line)] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[var(--accent-light)]"
           />
         </div>
 
@@ -258,7 +283,7 @@
             type="url"
             id="edit-chapter-url"
             placeholder="https://www.youtube.com/watch?v=..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090b10] border border-[#232a38] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--page)] border border-[var(--line)] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[var(--accent-light)]"
           />
           <p class="text-[11px] text-slate-400 mt-1.5">
             Leave empty to automatically search YouTube for this SSC chapter when clicked.
@@ -271,7 +296,7 @@
           </label>
           <select
             id="edit-chapter-status"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090b10] border border-[#232a38] text-sm text-white focus:outline-none focus:border-blue-500"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--page)] border border-[var(--line)] text-sm text-white focus:outline-none focus:border-[var(--accent-light)]"
           >
             <option value="not_started">Not started</option>
             <option value="learning">Learning</option>
@@ -298,7 +323,7 @@
             </button>
             <button
               type="submit"
-              class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-smooth"
+              class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white transition-smooth"
             >
               Save Changes
             </button>
@@ -310,7 +335,7 @@
 
   <!-- MODAL 2: BACKUP / IMPORT / SHARE DATA -->
   <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="w-full max-w-lg rounded-2xl bg-[#0f131a] border border-[#232a38] p-6 shadow-2xl space-y-4">
+    <div class="w-full max-w-lg rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white">Backup &amp; Share Study Data</h3>
         <button onclick="closeBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
@@ -327,7 +352,7 @@
           <span class="text-xs font-semibold text-slate-300">Setup &amp; Progress Code (JSON)</span>
           <button
             onclick="copyBackupCode()"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 border border-blue-500/30 transition-smooth"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 text-[var(--accent-light)] hover:bg-white/15 border border-[var(--line)] transition-smooth"
           >
             <i data-lucide="copy" class="w-3 h-3"></i>
             <span id="copy-btn-text">Copy Code</span>
@@ -336,7 +361,7 @@
         <textarea
           id="backup-textarea"
           rows="5"
-          class="w-full p-3 rounded-xl bg-[#090b10] border border-[#232a38] text-xs font-mono text-slate-300 focus:outline-none focus:border-blue-500"
+          class="w-full p-3 rounded-xl bg-[var(--page)] border border-[var(--line)] text-xs font-mono text-slate-300 focus:outline-none focus:border-[var(--accent-light)]"
           placeholder="Paste backup JSON code here to restore..."
         ></textarea>
       </div>
@@ -362,9 +387,50 @@
     </div>
   </div>
 
+  <!-- MODAL 3: THEME PICKER -->
+  <div id="theme-modal" onclick="if (event.target === this) toggleThemeModal(false)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm max-h-full overflow-y-auto rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Choose Theme</h3>
+        <button type="button" onclick="toggleThemeModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" data-theme-btn="original" onclick="setTheme('original')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#3b82f6,#0d2340)"></span>Original
+        </button>
+        <button type="button" data-theme-btn="navy" onclick="setTheme('navy')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#3d62cc,#14306b)"></span>Navy Blue
+        </button>
+        <button type="button" data-theme-btn="wine" onclick="setTheme('wine')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#bb2a56,#5c1029)"></span>Wine Red
+        </button>
+        <button type="button" data-theme-btn="purple" onclick="setTheme('purple')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#7c3aed,#371470)"></span>Deep Purple
+        </button>
+        <button type="button" data-theme-btn="orange" onclick="setTheme('orange')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#dd5314,#6b2a0a)"></span>Deep Orange
+        </button>
+        <button type="button" data-theme-btn="green" onclick="setTheme('green')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#189447,#0c4a2a)"></span>Deep Green
+        </button>
+        <button type="button" data-theme-btn="sky" onclick="setTheme('sky')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#0284c7,#0b5c85)"></span>Sky Blue
+        </button>
+        <button type="button" data-theme-btn="blue" onclick="setTheme('blue')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#2563eb,#1e40af)"></span>Blue
+        </button>
+        <button type="button" data-theme-btn="teal" onclick="setTheme('teal')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-slate-200 hover:bg-white/5">
+          <span class="w-6 h-6 shrink-0 rounded-full border border-white/20" style="background:linear-gradient(135deg,#11897f,#0d4f4b)"></span>Teal
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
-    <div class="px-4 py-2.5 rounded-xl bg-[#161b26] border border-[#2a3344] text-xs font-medium text-white shadow-xl flex items-center gap-2">
+    <div class="px-4 py-2.5 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-xs font-medium text-white shadow-xl flex items-center gap-2">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
       <span id="toast-message">Saved!</span>
     </div>
@@ -651,7 +717,7 @@
           type="button"
           onclick="cycleChapterStatus(${index})"
           title="Click to change status"
-          class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold bg-[#1d2026] text-slate-300 border border-[#2b303a] hover:bg-[#262a33] transition-smooth cursor-pointer"
+          class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--raised)] text-slate-300 border border-[var(--line)] hover:brightness-125 transition-smooth cursor-pointer"
         >
           Not started
         </button>
@@ -695,7 +761,7 @@
                 href="${escapeHtml(ytUrl)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-blue-400 transition-smooth"
+                class="hover:text-[var(--accent-light)] transition-smooth"
               >
                 ${escapeHtml(ch.title)}
               </a>
@@ -705,10 +771,10 @@
                 href="${escapeHtml(ytUrl)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#3b82f6] hover:text-blue-400 transition-smooth"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent-light)] hover:brightness-125 transition-smooth"
                 title="${hasCustomLink ? 'Open saved YouTube lecture' : 'Search lecture on YouTube'}"
               >
-                <span class="inline-flex items-center justify-center w-4 h-4 rounded-[4px] bg-[#2563eb] text-white">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-[4px] bg-[var(--accent)] text-white">
                   <svg viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5 ml-0.5">
                     <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
@@ -890,6 +956,29 @@
       renderChapterTable();
       renderOverallProgress();
       showToast('Reset to default SSC syllabus');
+    }
+
+    // Colour themes
+    function toggleThemeModal(open) {
+      const modal = document.getElementById('theme-modal');
+      modal.classList.toggle('hidden', !open);
+      modal.classList.toggle('flex', open);
+      if (open) markActiveTheme();
+    }
+
+    function markActiveTheme() {
+      const current = document.documentElement.dataset.theme || 'original';
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        const on = btn.dataset.themeBtn === current;
+        btn.setAttribute('aria-pressed', on);
+        btn.style.outline = on ? '2px solid var(--accent-light)' : 'none';
+      });
+    }
+
+    function setTheme(name) {
+      document.documentElement.dataset.theme = name;
+      try { localStorage.setItem('ssc_theme', name); } catch (e) {}
+      markActiveTheme();
     }
 
     // HTML Sanitizer helper
